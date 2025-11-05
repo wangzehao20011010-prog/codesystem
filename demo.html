@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python编程思维测试系统 - 演示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #40E0D0 0%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .code-editor {
+            font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #40E0D0;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 5px rgba(64, 224, 208, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(64, 224, 208, 0.8); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/10 backdrop-blur-md border-b border-white/20 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-r from-teal-400 to-blue-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-code text-white text-sm"></i>
+                    </div>
+                    <span class="text-white font-bold text-lg">思维测试系统</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="index.html" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fas fa-home mr-1"></i>首页
+                    </a>
+                    <a href="README.md" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fas fa-book mr-1"></i>文档
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-20 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-white mb-4">
+                    Python编程思维测试系统
+                    <span class="gradient-text block">功能演示</span>
+                </h1>
+                <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                    体验AI驱动的编程思维评估和可视化分析功能
+                </p>
+            </div>
+
+            <!-- Demo Interface -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Code Editor Section -->
+                <div class="space-y-6">
+                    <!-- Problem Description -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                            <i class="fas fa-question-circle mr-2 text-teal-400"></i>
+                            编程题目：两数之和
+                        </h3>
+                        <div class="text-gray-300 text-sm leading-relaxed space-y-2">
+                            <p><strong>问题描述：</strong>给定一个整数数组 nums 和一个整数目标值 target，请你在该数组中找出和为目标值 target 的那两个整数，并返回它们的数组下标。</p>
+                            <p><strong>输入格式：</strong>第一行输入数组长度n，第二行输入n个整数，第三行输入目标值target。</p>
+                            <p><strong>输出格式：</strong>输出两个整数的下标，用空格分隔。</p>
+                            <div class="bg-gray-800 rounded-lg p-3 mt-4">
+                                <div class="text-xs text-gray-400 mb-1">示例：</div>
+                                <div class="text-xs text-gray-300">输入: 4<br/>2 7 11 15<br/>9</div>
+                                <div class="text-xs text-teal-400 mt-1">输出: 0 1</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Code Editor -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-white font-semibold text-lg flex items-center">
+                                <i class="fas fa-code mr-2 text-blue-400"></i>
+                                代码编辑器
+                            </h3>
+                            <div class="flex items-center space-x-2">
+                                <button id="runCode" class="bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-green-600 hover:to-green-700 transition-all">
+                                    <i class="fas fa-play mr-1"></i>运行代码
+                                </button>
+                                <button id="assessThinking" class="bg-gradient-to-r from-teal-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-teal-600 hover:to-blue-700 transition-all">
+                                    <i class="fas fa-brain mr-1"></i>评估思维
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="codeEditor" class="code-editor w-full h-64 p-4 rounded-lg border border-gray-600 focus:border-teal-500 focus:outline-none resize-none" placeholder="在此输入您的Python代码...">def two_sum(nums, target):
+    # 请在这里实现你的代码
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+    return []
+
+# 测试代码
+if __name__ == "__main__":
+    # 示例测试
+    nums = [2, 7, 11, 15]
+    target = 9
+    result = two_sum(nums, target)
+    print(f"结果: {result}")
+    
+    # 你可以添加更多测试用例
+    # nums = list(map(int, input().split()))
+    # target = int(input())
+    # result = two_sum(nums, target)
+    # print(result[0], result[1])</textarea>
+                    </div>
+
+                    <!-- Output -->
+                    <div id="outputSection" class="glass-card rounded-2xl p-6 hidden">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                            <i class="fas fa-terminal mr-2 text-yellow-400"></i>
+                            运行结果
+                        </h3>
+                        <div id="output" class="bg-gray-900 rounded-lg p-4 text-green-400 font-mono text-sm min-h-[100px]"></div>
+                    </div>
+                </div>
+
+                <!-- Assessment Results Section -->
+                <div class="space-y-6">
+                    <!-- Thinking Radar Chart -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                            <i class="fas fa-chart-radar mr-2 text-purple-400"></i>
+                            思维能力雷达图
+                        </h3>
+                        <div id="radarChart" class="w-full h-80"></div>
+                        <div class="mt-4 text-center">
+                            <button id="generateRadar" class="bg-gradient-to-r from-purple-500 to-pink-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:from-purple-600 hover:to-pink-700 transition-all">
+                                <i class="fas fa-sync-alt mr-1"></i>生成评估图
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Growth Chart -->
+                    <div class="glass-card rounded-2xl p-6">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                            <i class="fas fa-chart-line mr-2 text-green-400"></i>
+                            成长轨迹
+                        </h3>
+                        <div id="growthChart" class="w-full h-64"></div>
+                        <div class="mt-4 text-center">
+                            <button id="generateGrowth" class="bg-gradient-to-r from-green-500 to-teal-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:from-green-600 hover:to-teal-700 transition-all">
+                                <i class="fas fa-history mr-1"></i>查看成长轨迹
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Assessment Details -->
+                    <div id="assessmentDetails" class="glass-card rounded-2xl p-6 hidden">
+                        <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                            <i class="fas fa-clipboard-check mr-2 text-indigo-400"></i>
+                            详细评估报告
+                        </h3>
+                        <div id="assessmentContent" class="space-y-4">
+                            <!-- Assessment content will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Analysis Section -->
+            <div id="aiAnalysisSection" class="glass-card rounded-2xl p-6 hidden">
+                <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                    <i class="fas fa-robot mr-2 text-cyan-400"></i>
+                    AI智能分析
+                </h3>
+                <div id="aiAnalysisContent" class="space-y-4">
+                    <!-- AI analysis content will be populated here -->
+                </div>
+            </div>
+
+            <!-- Recommendations Section -->
+            <div id="recommendationsSection" class="glass-card rounded-2xl p-6 hidden">
+                <h3 class="text-white font-semibold text-lg mb-4 flex items-center">
+                    <i class="fas fa-lightbulb mr-2 text-yellow-400"></i>
+                    个性化建议
+                </h3>
+                <div id="recommendationsContent" class="space-y-3">
+                    <!-- Recommendations content will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
+            <div class="loading-spinner mx-auto mb-4"></div>
+            <p class="text-white font-medium">AI正在分析您的代码思维...</p>
+            <p class="text-gray-300 text-sm mt-2">请稍候，这可能需要几秒钟时间</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 sm:px-6 lg:px-8 border-t border-white/20">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="text-gray-400 text-sm">
+                © 2024 Python编程思维测试系统. 基于教改课题开发，保留所有权利.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 全局变量
+        let radarChart = null;
+        let growthChart = null;
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            bindEvents();
+        });
+
+        // 绑定事件
+        function bindEvents() {
+            document.getElementById('runCode').addEventListener('click', runCode);
+            document.getElementById('assessThinking').addEventListener('click', assessThinking);
+            document.getElementById('generateRadar').addEventListener('click', generateRadarChart);
+            document.getElementById('generateGrowth').addEventListener('click', generateGrowthChart);
+        }
+
+        // 运行代码
+        function runCode() {
+            const code = document.getElementById('codeEditor').value;
+            const outputSection = document.getElementById('outputSection');
+            const output = document.getElementById('output');
+            
+            // 模拟代码执行
+            outputSection.classList.remove('hidden');
+            output.innerHTML = '正在执行代码...';
+            
+            setTimeout(() => {
+                // 模拟执行结果
+                const mockResult = `执行成功！
+测试用例1: nums=[2,7,11,15], target=9
+结果: [0, 1]
+执行时间: 0.045ms
+内存使用: 8.2KB
+
+测试用例2: nums=[3,2,4], target=6
+结果: [1, 2]
+
+测试用例3: nums=[3,3], target=6
+结果: [0, 1]`;
+                output.innerHTML = mockResult;
+            }, 1000);
+        }
+
+        // 评估思维
+        function assessThinking() {
+            const code = document.getElementById('codeEditor').value;
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            // 显示加载动画
+            loadingOverlay.classList.remove('hidden');
+            
+            // 模拟AI评估过程
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+                generateAssessmentReport();
+                generateAIAnalysis();
+                generateRecommendations();
+                generateRadarChart();
+            }, 3000);
+        }
+
+        // 生成雷达图
+        function generateRadarChart() {
+            const chartDom = document.getElementById('radarChart');
+            if (!radarChart) {
+                radarChart = echarts.init(chartDom);
+            }
+            
+            const option = {
+                title: {
+                    text: '编程思维能力评估',
+                    textStyle: {
+                        color: '#ffffff',
+                        fontSize: 16
+                    }
+                },
+                tooltip: {
+                    trigger: 'item'
+                },
+                radar: {
+                    indicator: [
+                        { name: '问题抽象', max: 100 },
+                        { name: '算法选择', max: 100 },
+                        { name: '模型解释', max: 100 },
+                        { name: '伦理思辨', max: 100 }
+                    ],
+                    shape: 'polygon',
+                    splitNumber: 5,
+                    axisName: {
+                        color: '#ffffff',
+                        fontSize: 12
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: 'rgba(255, 255, 255, 0.2)'
+                        }
+                    },
+                    splitArea: {
+                        show: true,
+                        areaStyle: {
+                            color: ['rgba(64, 224, 208, 0.1)', 'rgba(64, 224, 208, 0.05)']
+                        }
+                    }
+                },
+                series: [{
+                    name: '思维能力',
+                    type: 'radar',
+                    data: [{
+                        value: [75, 82, 68, 79],
+                        name: '当前能力水平',
+                        areaStyle: {
+                            color: 'rgba(64, 224, 208, 0.3)'
+                        },
+                        lineStyle: {
+                            color: '#40E0D0',
+                            width: 3
+                        },
+                        itemStyle: {
+                            color: '#40E0D0'
+                        }
+                    }]
+                }]
+            };
+            
+            radarChart.setOption(option);
+        }
+
+        // 生成成长轨迹图
+        function generateGrowthChart() {
+            const chartDom = document.getElementById('growthChart');
+            if (!growthChart) {
+                growthChart = echarts.init(chartDom);
+            }
+            
+            const option = {
+                title: {
+                    text: '思维成长轨迹',
+                    textStyle: {
+                        color: '#ffffff',
+                        fontSize: 16
+                    }
+                },
+                tooltip: {
+                    trigger: 'axis'
+                },
+                legend: {
+                    data: ['问题抽象', '算法选择', '模型解释', '伦理思辨'],
+                    textStyle: {
+                        color: '#ffffff'
+                    }
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['第1周', '第2周', '第3周', '第4周', '第5周'],
+                    axisLabel: {
+                        color: '#ffffff'
+                    }
+                },
+                yAxis: {
+                    type: 'value',
+                    min: 0,
+                    max: 100,
+                    axisLabel: {
+                        color: '#ffffff'
+                    }
+                },
+                series: [
+                    {
+                        name: '问题抽象',
+                        type: 'line',
+                        data: [65, 70, 72, 75, 75],
+                        smooth: true,
+                        lineStyle: { color: '#10b981' },
+                        itemStyle: { color: '#10b981' }
+                    },
+                    {
+                        name: '算法选择',
+                        type: 'line',
+                        data: [70, 75, 78, 80, 82],
+                        smooth: true,
+                        lineStyle: { color: '#3b82f6' },
+                        itemStyle: { color: '#3b82f6' }
+                    },
+                    {
+                        name: '模型解释',
+                        type: 'line',
+                        data: [60, 63, 65, 66, 68],
+                        smooth: true,
+                        lineStyle: { color: '#8b5cf6' },
+                        itemStyle: { color: '#8b5cf6' }
+                    },
+                    {
+                        name: '伦理思辨',
+                        type: 'line',
+                        data: [55, 65, 72, 76, 79],
+                        smooth: true,
+                        lineStyle: { color: '#f59e0b' },
+                        itemStyle: { color: '#f59e0b' }
+                    }
+                ]
+            };
+            
+            growthChart.setOption(option);
+        }
+
+        // 生成评估报告
+        function generateAssessmentReport() {
+            const assessmentDetails = document.getElementById('assessmentDetails');
+            const assessmentContent = document.getElementById('assessmentContent');
+            
+            const reportData = {
+                overallScore: 76,
+                dimensions: [
+                    {
+                        name: '问题抽象能力',
+                        score: 75,
+                        level: '中级',
+                        feedback: '能够正确理解问题本质，但在复杂场景下需要进一步提升抽象能力',
+                        suggestions: ['练习更复杂的问题分解', '学习设计模式', '多做算法设计练习']
+                    },
+                    {
+                        name: '算法选择能力',
+                        score: 82,
+                        level: '高级',
+                        feedback: '算法选择能力较强，能够根据问题特点选择合适的算法',
+                        suggestions: ['继续深入学习高级算法', '关注算法优化技巧', '参与算法竞赛']
+                    },
+                    {
+                        name: '模型解释能力',
+                        score: 68,
+                        level: '中级',
+                        feedback: '代码可读性良好，但注释和文档可以更加详细',
+                        suggestions: ['养成写详细注释的习惯', '学习文档编写规范', '提高代码表达能力']
+                    },
+                    {
+                        name: '伦理思辨能力',
+                        score: 79,
+                        level: '高级',
+                        feedback: '具有良好的边界条件处理意识，代码健壮性较好',
+                        suggestions: ['学习更多安全编程实践', '关注数据隐私保护', '了解软件工程最佳实践']
+                    }
+                ]
+            };
+            
+            let html = '';
+            reportData.dimensions.forEach((dim, index) => {
+                html += `
+                    <div class="border-l-4 border-teal-500 pl-4 py-3 bg-gray-800/50 rounded-r-lg">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-white font-medium">${dim.name}</h4>
+                            <div class="text-right">
+                                <div class="text-teal-400 font-bold">${dim.score}分</div>
+                                <div class="text-xs text-gray-400">${dim.level}</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 text-sm mb-3">${dim.feedback}</p>
+                        <div class="space-y-1">
+                            ${dim.suggestions.map(suggestion => `
+                                <div class="text-xs text-gray-400 flex items-center">
+                                    <i class="fas fa-lightbulb mr-2 text-yellow-400"></i>
+                                    ${suggestion}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            assessmentContent.innerHTML = html;
+            assessmentDetails.classList.remove('hidden');
+        }
+
+        // 生成AI分析
+        function generateAIAnalysis() {
+            const aiAnalysisSection = document.getElementById('aiAnalysisSection');
+            const aiAnalysisContent = document.getElementById('aiAnalysisContent');
+            
+            const analysis = {
+                thinkingProcess: "学生采用了暴力枚举的方法解决问题，思路清晰但缺乏优化意识。代码结构简单明了，符合初学者的思维特点。",
+                strengths: [
+                    "思路清晰，能够正确理解问题要求",
+                    "代码结构简单，易于理解",
+                    "能够正确处理基本的测试用例",
+                    "具备良好的编程基础语法掌握"
+                ],
+                weaknesses: [
+                    "算法时间复杂度较高，缺乏优化意识",
+                    "没有考虑边界条件的处理",
+                    "代码注释和文档不够完善",
+                    "缺乏对更高效算法方案的了解"
+                ],
+                recommendations: [
+                    "学习哈希表等更高效的数据结构",
+                    "练习算法复杂度分析和优化",
+                    "加强边界条件处理的编程习惯",
+                    "多参与算法练习和编程竞赛"
+                ]
+            };
+            
+            let html = `
+                <div class="bg-gray-800/50 rounded-lg p-4">
+                    <h4 class="text-white font-medium mb-3">思维过程分析</h4>
+                    <p class="text-gray-300 text-sm">${analysis.thinkingProcess}</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-green-800/30 rounded-lg p-4 border border-green-500/30">
+                        <h4 class="text-green-400 font-medium mb-3 flex items-center">
+                            <i class="fas fa-thumbs-up mr-2"></i>优势分析
+                        </h4>
+                        <ul class="space-y-2">
+                            ${analysis.strengths.map(strength => `
+                                <li class="text-gray-300 text-sm flex items-start">
+                                    <i class="fas fa-check-circle mr-2 text-green-400 mt-1 text-xs"></i>
+                                    ${strength}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-red-800/30 rounded-lg p-4 border border-red-500/30">
+                        <h4 class="text-red-400 font-medium mb-3 flex items-center">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>改进空间
+                        </h4>
+                        <ul class="space-y-2">
+                            ${analysis.weaknesses.map(weakness => `
+                                <li class="text-gray-300 text-sm flex items-start">
+                                    <i class="fas fa-times-circle mr-2 text-red-400 mt-1 text-xs"></i>
+                                    ${weakness}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            aiAnalysisContent.innerHTML = html;
+            aiAnalysisSection.classList.remove('hidden');
+        }
+
+        // 生成建议
+        function generateRecommendations() {
+            const recommendationsSection = document.getElementById('recommendationsSection');
+            const recommendationsContent = document.getElementById('recommendationsContent');
+            
+            const recommendations = [
+                {
+                    title: "学习哈希表",
+                    description: "使用哈希表可以将两数之和问题的时间复杂度从O(n²)降低到O(n)",
+                    priority: "high",
+                    icon: "fas fa-database"
+                },
+                {
+                    title: "算法复杂度分析",
+                    description: "学习时间复杂度和空间复杂度的分析方法，培养算法优化意识",
+                    priority: "high",
+                    icon: "fas fa-chart-line"
+                },
+                {
+                    title: "边界条件处理",
+                    description: "在编程时养成处理边界条件的习惯，提高代码健壮性",
+                    priority: "medium",
+                    icon: "fas fa-shield-alt"
+                },
+                {
+                    title: "参与算法竞赛",
+                    description: "通过参加算法竞赛提升算法设计和优化能力",
+                    priority: "medium",
+                    icon: "fas fa-trophy"
+                }
+            ];
+            
+            let html = recommendations.map(rec => `
+                <div class="bg-${rec.priority === 'high' ? 'red' : 'yellow'}-800/30 rounded-lg p-4 border border-${rec.priority === 'high' ? 'red' : 'yellow'}-500/30">
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-${rec.priority === 'high' ? 'red' : 'yellow'}-500/20 rounded-lg flex items-center justify-center">
+                            <i class="${rec.icon} text-${rec.priority === 'high' ? 'red' : 'yellow'}-400 text-sm"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-white font-medium mb-1">${rec.title}</h4>
+                            <p class="text-gray-300 text-sm mb-2">${rec.description}</p>
+                            <span class="inline-block px-2 py-1 rounded-full text-xs font-medium ${rec.priority === 'high' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'}">
+                                ${rec.priority === 'high' ? '高优先级' : '中优先级'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            recommendationsContent.innerHTML = html;
+            recommendationsSection.classList.remove('hidden');
+        }
+
+        // 初始化图表
+        function initializeCharts() {
+            // 初始化雷达图
+            const radarDom = document.getElementById('radarChart');
+            radarChart = echarts.init(radarDom);
+            
+            // 初始化成长轨迹图
+            const growthDom = document.getElementById('growthChart');
+            growthChart = echarts.init(growthDom);
+            
+            // 响应式处理
+            window.addEventListener('resize', function() {
+                if (radarChart) radarChart.resize();
+                if (growthChart) growthChart.resize();
+            });
+        }
+    </script>
+</body>
+</html>

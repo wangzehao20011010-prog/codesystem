@@ -1,0 +1,10 @@
+{
+  "short_name": "思维测试",
+  "name": "Python编程思维测试系统",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#667eea",
+  "background_color": "#ffffff"
+}
+
